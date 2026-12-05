@@ -64,44 +64,50 @@ proxy-groups:
   - name: 默认节点
     type: select
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/liuliang(5).png
+    exclude-filter: 'LAX1|NUE1'
     proxies:
       - DIRECT
+      - 磁力下载
+      - 编程开发
       - <all>
-      - <countries>
   - name: 编程开发
-    type: select
+    type: url-test
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT.png
-    proxies:
-      - DIRECT
-      - 默认节点
-      - <all>
-      - <countries>
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    include-all-proxies: true
+    filter: 'LAX1'
   - name: 影音娱乐
     type: select
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/DisneyPlus.png
-    proxies:
-      - DIRECT
-      - 默认节点
-      - 磁力下载
-      - <all>
-      - <countries>
-  - name: 金融服务
-    type: select
-    icon: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/color/bitcloud.png
+    exclude-filter: 'LAX1|NUE1'
     proxies:
       - DIRECT
       - 默认节点
       - 编程开发
+      - 磁力下载
       - <all>
-      - <countries>
   - name: 磁力下载
-    type: select
+    type: url-test
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Thunder.png
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    include-all-proxies: true
+    filter: 'NUE1'
+  - name: 金融服务
+    type: select
+    icon: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/color/bitcloud.png
+    exclude-filter: 'LAX1|NUE1'
     proxies:
       - DIRECT
       - 默认节点
+      - 编程开发
+      - 磁力下载
       - <all>
-      - <countries>
   - name: 游戏平台
     type: select
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/steam(1).png
@@ -111,8 +117,7 @@ proxy-groups:
       - 编程开发
       - 影音娱乐
       - 磁力下载
-      - <all>
-      - <countries>
+      - 金融服务
   - name: Google
     type: select
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Google.png
@@ -122,7 +127,7 @@ proxy-groups:
       - 编程开发
       - 影音娱乐
       - 磁力下载
-      - <countries>
+      - 金融服务
   - name: Microsoft
     type: select
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Microsoft.png
@@ -132,7 +137,7 @@ proxy-groups:
       - 编程开发
       - 影音娱乐
       - 磁力下载
-      - <countries>
+      - 金融服务
   - name: Apple
     type: select
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_01.png
@@ -142,18 +147,7 @@ proxy-groups:
       - 编程开发
       - 影音娱乐
       - 磁力下载
-      - <countries>
-  - name: Talkatone
-    type: select
-    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/WhatsApp.png
-    proxies:
-      - DIRECT
-      - 默认节点
-      - 编程开发
-      - 影音娱乐
-      - 磁力下载
-      - <all>
-      - <countries>
+      - 金融服务
   - name: 广告拦截
     type: select
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AdGuard.png
@@ -371,7 +365,7 @@ rules:
   - RULE-SET,ChinaMax_IP,DIRECT
   - GEOIP,CN,DIRECT
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
-  - RULE-SET,Talkatone,Talkatone
+  - RULE-SET,Talkatone,编程开发
   - RULE-SET,GitHub,编程开发
   - RULE-SET,OpenAI,编程开发
   - RULE-SET,Claude,编程开发
