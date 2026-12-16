@@ -50,13 +50,15 @@ payload:
   - IP-CIDR,64.23.132.171/32
   - IP-ASN,14061
   - IP-ASN,20473
-# Copilot (Microsoft Edge)
+  # Copilot (Microsoft Edge)
   - DOMAIN,edge.activity.windows.com
   - DOMAIN,edge.microsoft.com
   - DOMAIN,iecvlist.microsoft.com
   - DOMAIN,msedge.api.cdp.microsoft.com
-# Copilot (Microsoft Office)
+  # Copilot (Microsoft Office)
   - DOMAIN,mss.office.com
   - DOMAIN,arc.msn.com
   - DOMAIN-SUFFIX,sydney.bing.com
   - DOMAIN,config.edge.skype.com
+  # Copilot
+  - DOMAIN-SUFFIX,copilot.com
