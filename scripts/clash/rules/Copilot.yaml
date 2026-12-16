@@ -62,3 +62,5 @@ payload:
   - DOMAIN,config.edge.skype.com
   # Copilot
   - DOMAIN-SUFFIX,copilot.com
+  - DOMAIN-KEYWORD,copilot.cloud
+  - DOMAIN-KEYWORD,m365copilotapp
